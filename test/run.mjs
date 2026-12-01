@@ -459,6 +459,8 @@ for (const selector of ["liveKey", "liveChars", "liveEstimate", "liveUsageTotal"
   check(`selector ${selector} is defined`, clientSource.includes(`function ${selector}(`) || clientSource.includes(`function ${selector}(snapshot)`));
 }
 check("the report only shows a measured speed", clientSource.includes("enoughToJudge") && !clientSource.includes("derivedTps"));
+check("uncached input is labelled as such", clientSource.includes('"report.input": "未缓存 {value}"') && clientSource.includes('"report.input": "uncached {value}"'));
+check("the token figures are counted separately", clientSource.includes('"report.cachedHint"') && clientSource.includes("part.hint"));
 check("the settings card exposes the notification", clientSource.includes('seg("completionNotify")'));
 check("the notification watcher is mounted", clientSource.includes("h(NotificationHost") && clientSource.includes("notify(null, t, sessionRow(sessions), elapsed)"));
 check("the notification asks for permission", clientSource.includes("settings.permission.request") && clientSource.includes("permissionText(t, permission)"));

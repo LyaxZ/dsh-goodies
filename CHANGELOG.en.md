@@ -2,6 +2,12 @@
 
 Notable changes to **dsh-goodies** land here. Each entry is compared against the previous release only; internal iteration stays out. The Chinese edition lives in [CHANGELOG.md](CHANGELOG.md).
 
+## [0.2.12] - 2026-12-01
+
+### Fixed
+
+- **Report input figure**: now labelled uncached and counted apart from cache, so a high cache hit no longer looks like too little input; the tooltip explains the split.
+
 ## [0.2.11] - 2026-11-22
 
 ### Compatibility
