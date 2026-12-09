@@ -16,7 +16,7 @@ A set of small conveniences for the DeepSeek Harness (DSH) Web GUI: an effort sl
 
 | Plugin version | Supported DSH versions |
 | --- | --- |
-| **0.2.x** (latest, 0.2.12) | 0.2.1-rc.2 through 0.2.1-rc.4, 0.2.2-alpha.2, 0.2.2-alpha.3, 0.2.2-rc.1 through 0.2.2-rc.5, 0.2.3-alpha.2 |
+| **0.2.x** (latest, 0.2.13) | 0.2.1-rc.2 through 0.2.1-rc.4, 0.2.2-alpha.2, 0.2.2-alpha.3, 0.2.2-rc.1 through 0.2.2-rc.5, 0.2.3-alpha.2 through 0.2.3-alpha.4 |
 
 ## Install
 
