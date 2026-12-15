@@ -2,6 +2,12 @@
 
 Notable changes to **dsh-goodies** land here. Each entry is compared against the previous release only; internal iteration stays out. The Chinese edition lives in [CHANGELOG.md](CHANGELOG.md).
 
+## [0.2.17] - 2026-12-15
+
+### Compatibility
+
+- The declared range now names the 0.3.0 pre-releases, so strict semver checks also accept 0.3.0-alpha.1 and 0.3.0-rc.2.
+
 ## [0.2.16] - 2026-12-14
 
 ### Compatibility
