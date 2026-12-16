@@ -421,6 +421,8 @@ check("the waveform keeps one reading per second", clientSource.includes("liveTu
 check("panel fade is not instant", /\.dtk-effort-content\{[^}]*transition:opacity \.3[0-9]?s/.test(shared.CSS));
 check("closing panels are discarded, not dropped", clientSource.includes("discardEffortPanel") && clientSource.includes("closeEffortPanel(menu)"));
 check("the panel offers a way back", clientSource.includes("dtk-effort-back") && shared.CSS.includes(".dtk-effort-back"));
+check("the effort slider reads its metadata through the newer catalog", clientSource.includes("remoteModels") && clientSource.includes('ctx.inject(["remote", "remote.models"]') && clientSource.includes("typeof remoteModels.catalog"));
+check("older hosts keep the session catalog", clientSource.includes("remoteSession.modelCatalog"));
 // The notice and the chime are separate switches: a machine in do-not-disturb
 // silences the notification, and the chime has to keep working on its own.
 for (const [label, needle] of [

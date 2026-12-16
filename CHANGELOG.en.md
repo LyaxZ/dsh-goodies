@@ -2,6 +2,12 @@
 
 Notable changes to **dsh-goodies** land here. Each entry is compared against the previous release only; internal iteration stays out. The Chinese edition lives in [CHANGELOG.md](CHANGELOG.md).
 
+## [0.2.18] - 2026-12-16
+
+### Fixed
+
+- The reasoning-effort slider no longer closes with the model menu after a level is chosen, so several levels can be tried in one visit.
+
 ## [0.2.17] - 2026-12-15
 
 ### Compatibility

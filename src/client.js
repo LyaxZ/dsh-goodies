@@ -254,6 +254,7 @@ var portableReturn = null;
 var portablePending = false;
 
 var remoteSession = null;
+var remoteModels = null;
 var activeSessionId = null;
 var liveTurnSpeeds = new Map();
 /** Per turn: the last seconds of speed, for the report's popover. */
@@ -1026,12 +1027,22 @@ function loadCatalog() {
   // A failed attempt is retried after a short pause rather than leaving the
   // panel without default markers for the rest of the page load.
   if (catalogState.status === "error" && Date.now() - catalogState.failedAt < 15000) return Promise.resolve(null);
-  if (remoteSession === null || typeof remoteSession.modelCatalog !== "function") return Promise.resolve(null);
+  // 0.3 moved the catalog RPC under remote.models; older hosts expose it
+  // through remote.session instead.
+  var requestCatalog = null;
+  if (remoteModels !== null && typeof remoteModels.catalog === "function") {
+    requestCatalog = function () {
+      return remoteModels.catalog();
+    };
+  } else if (remoteSession !== null && typeof remoteSession.modelCatalog === "function") {
+    requestCatalog = function () {
+      return remoteSession.modelCatalog();
+    };
+  }
+  if (requestCatalog === null) return Promise.resolve(null);
   catalogState.status = "loading";
   catalogState.promise = Promise.resolve()
-    .then(function () {
-      return remoteSession.modelCatalog();
-    })
+    .then(requestCatalog)
     .then(
       function (response) {
         if (!response || response.ok !== true) {
@@ -4519,6 +4530,12 @@ export function apply(ctx) {
 
   ctx.inject(["remote", "remote.session"], function (scope) {
     remoteSession = scope.remote && scope.remote.session ? scope.remote.session : null;
+    loadCatalog().then(scheduleEffortMenuScan, scheduleEffortMenuScan);
+  });
+  // Newer hosts expose the catalog on remote.models; waiting for that service
+  // keeps the lookup from racing its mount.
+  ctx.inject(["remote", "remote.models"], function (scope) {
+    remoteModels = scope.remote && scope.remote.models ? scope.remote.models : null;
     loadCatalog().then(scheduleEffortMenuScan, scheduleEffortMenuScan);
   });
   ctx.inject(["sessions"], function (scope) {
