@@ -1,6 +1,6 @@
 {
   "name": "dsh-goodies",
-  "version": "0.2.18",
+  "version": "0.2.19",
   "description": "Small conveniences for the DeepSeek Harness Web GUI: a Codex-style effort slider, live tokens/second and turn totals, per-answer usage and duration reports, completion notices, and interface motion.",
   "type": "module",
   "icon": "icon.svg",
@@ -48,7 +48,9 @@
         "0.2.3-alpha.4": "compatible",
         "0.3.0-alpha.1": "compatible",
         "0.3.0-rc.1": "compatible",
-        "0.3.0-rc.2": "compatible"
+        "0.3.0-rc.2": "compatible",
+        "0.3.0-rc.3": "compatible",
+        "0.3.0-rc.4": "compatible"
       }
     }
   },
