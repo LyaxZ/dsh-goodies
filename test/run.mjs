@@ -412,6 +412,7 @@ check("passed level dots are hidden", clientSource.includes('tick <= safe ? "non
 check("particles cover the rail height", clientSource.includes("--y") && /\(8 \+ Math\.random\(\) \* 84\)/.test(clientSource));
 check("hud total uses compact units", clientSource.includes("shared.formatTokens(shownTotal)"));
 check("hud speed survives a lagging usage sample", clientSource.includes("remote.ok === false ? estimate : remote.tokens"));
+check("hud tokens follow the larger of usage and the live estimate", clientSource.includes("Number(entry.usage) || 0, Number(entry.estimated) || 0"));
 check("css fades the panel out", shared.CSS.includes(".dtk-effort-panel--closing"));
 check("old hosts keep the compact effort panel", clientSource.includes("window.__DSH_BOOT__") && clientSource.includes("dtk-effort-panel--compact") && !shared.CSS.includes(".dtk-effort-panel--compact .dtk-effort-model"));
 check("only new hosts get the model row", clientSource.includes("if (!effortLargeLayout()) {") && clientSource.includes("staleModel.remove()"));

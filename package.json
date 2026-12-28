@@ -1,6 +1,6 @@
 {
   "name": "dsh-goodies",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "description": "Small conveniences for the DeepSeek Harness Web GUI: a Codex-style effort slider, live tokens/second and turn totals, per-answer usage and duration reports, completion notices, and interface motion.",
   "type": "module",
   "icon": "icon.svg",
@@ -23,7 +23,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+    "dsh": ">=0.3.0-alpha.1 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
@@ -34,24 +34,16 @@
     },
     "compatibility": {
       "dshReleases": {
-        "0.2.1-rc.2": "compatible",
-        "0.2.1-rc.3": "compatible",
-        "0.2.1-rc.4": "compatible",
-        "0.2.2-alpha.2": "compatible",
-        "0.2.2-rc.1": "compatible",
-        "0.2.2-rc.2": "compatible",
-        "0.2.2-rc.3": "compatible",
-        "0.2.2-rc.4": "compatible",
-        "0.2.2-rc.5": "compatible",
-        "0.2.3-alpha.2": "compatible",
-        "0.2.3-alpha.3": "compatible",
-        "0.2.3-alpha.4": "compatible",
         "0.3.0-alpha.1": "compatible",
         "0.3.0-rc.1": "compatible",
         "0.3.0-rc.2": "compatible",
         "0.3.0-rc.3": "compatible",
         "0.3.0-rc.4": "compatible",
-        "0.3.0-rc.5": "compatible"
+        "0.3.0-rc.5": "compatible",
+        "0.4.0-alpha.1": "compatible",
+        "0.4.0-alpha.2": "compatible",
+        "0.4.0-alpha.3": "compatible",
+        "0.4.0-rc.1": "compatible"
       }
     }
   },

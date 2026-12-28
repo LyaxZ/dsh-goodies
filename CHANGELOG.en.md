@@ -2,6 +2,17 @@
 
 Notable changes to **dsh-goodies** land here. Each entry is compared against the previous release only; internal iteration stays out. The Chinese edition lives in [CHANGELOG.md](CHANGELOG.md).
 
+## [0.2.21] - 2026-12-28
+
+### Compatibility
+
+- Supports DSH 0.4.0-alpha.1, 0.4.0-alpha.2, 0.4.0-alpha.3, and 0.4.0-rc.1; the declared range now covers all of 0.4.x.
+- The compatibility floor is now 0.3.0-alpha.1; DSH 0.2.x is no longer supported.
+
+### Fixed
+
+- The live speed and token reading sometimes stayed at their initial value during a turn; they now keep following the growing output.
+
 ## [0.2.20] - 2026-12-23
 
 ### Compatibility

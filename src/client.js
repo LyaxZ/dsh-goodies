@@ -2246,8 +2246,9 @@ function useRemoteLive(sessionId, turnKey, enabled) {
             }
             missed = 0;
             var streamId = Number(entry.streamId) || 0;
-            var current =
-              Number(entry.usage) > 0 ? Math.round(entry.usage) : Math.round(entry.estimated || 0);
+            var current = Math.round(
+              Math.max(Number(entry.usage) || 0, Number(entry.estimated) || 0)
+            );
             // Decode time of this stream: from its first delta to the last, so
             // waiting for the first token or for a tool never inflates it.
             var firstAt = Number(entry.firstAt) || 0;
