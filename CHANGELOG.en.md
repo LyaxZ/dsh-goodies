@@ -2,6 +2,12 @@
 
 Notable changes to **dsh-goodies** land here. Each entry is compared against the previous release only; internal iteration stays out. The Chinese edition lives in [CHANGELOG.md](CHANGELOG.md).
 
+## [0.2.22] - 2026-12-30
+
+### Compatibility
+
+- Supports DSH 0.4.0-rc.2 and 0.4.1-alpha.1.
+
 ## [0.2.21] - 2026-12-28
 
 ### Compatibility
