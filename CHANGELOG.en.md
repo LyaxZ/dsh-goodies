@@ -2,6 +2,12 @@
 
 Notable changes to **dsh-goodies** land here. Each entry is compared against the previous release only; internal iteration stays out. The Chinese edition lives in [CHANGELOG.md](CHANGELOG.md).
 
+## [0.2.23] - 2026-12-30
+
+### Fixed
+
+- On DSH 0.4 the turn report could miss the first-token and total-time figures and leave a short blank seat; the timing figures now show in full, and empty seats are hidden.
+
 ## [0.2.22] - 2026-12-30
 
 ### Compatibility

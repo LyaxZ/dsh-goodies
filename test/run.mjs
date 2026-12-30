@@ -424,6 +424,9 @@ check("closing panels are discarded, not dropped", clientSource.includes("discar
 check("the panel offers a way back", clientSource.includes("dtk-effort-back") && shared.CSS.includes(".dtk-effort-back"));
 check("the effort slider reads its metadata through the newer catalog", clientSource.includes("remoteModels") && clientSource.includes('ctx.inject(["remote", "remote.models"]') && clientSource.includes("typeof remoteModels.catalog"));
 check("older hosts keep the session catalog", clientSource.includes("remoteSession.modelCatalog"));
+check("the report reads the newer snapshot nodes", clientSource.includes("function modernReportNodes") && clientSource.includes("shared.readTurnReport(modernNodes, turn)"));
+check("the report fills a missing first-token time from the timed ledger", clientSource.includes("aggregateTurnTimed(shared.turnLedgerKey(String(session), turnNumber))"));
+check("empty report slots are hidden", clientSource.includes("hideEmptySlots"));
 check("the menu scan survives paused frames", clientSource.includes("clearTimeout(timer)") && clientSource.includes("cancelAnimationFrame(frame)"));
 // The notice and the chime are separate switches: a machine in do-not-disturb
 // silences the notification, and the chime has to keep working on its own.
